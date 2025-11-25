@@ -1,65 +1,64 @@
+let player = {
+    name: 'harish',
+    chips: 150,
+}
+let cards = []
+let sum = 0
+let hasBlackJack = false
+let isAlive = false
+let message = ""
+let messageEl = document.getElementById("message-el")
+let sumEl = document.getElementById("sum-el")
+let cardsEl = document.getElementById("cards-el")
+let playerEl = document.getElementById("player-el")
 
+playerEl.textContent = player.name + ": $" + player.chips
 
-let count = 0;
-function increment() {
-    count = count + 1;
-    console.log(count);
-    document.getElementById("count-el").innerText = count;
+function getRandomCard() {
+    let randomNumer = Math.floor(Math.random() * 13) + 1
+    if (randomNumer > 10) {
+        return 10
+    } else if (randomNumer === 1) {
+        return 11
+    } else {
+        return randomNumer
+    }
+}
+
+function startGame() {
+    isAlive = true
+    let firstCard = getRandomCard()
+    let secondCard = getRandomCard()
+    cards = [firstCard, secondCard]
+    sum = firstCard + secondCard
+    renderGame()
+}
+
+function renderGame() {
+    cardsEl.textContent = "Cards: "
+    for (let i = 0; i < cards.length; i++) {
+        cardsEl.textContent += cards[i] + " "
+    }
+
+    sumEl.textContent = "Sum: " + sum
+    if (sum <= 20) {
+        message = "Do you want to draw a new card?"
+    } else if (sum === 21) {
+        message = "You've got Blackjack!"
+        hasBlackJack = true
+    } else {
+        message = "You're out of the game!"
+        isAlive = false
+    }
+    messageEl.textContent = message
 }
 
 
-
-function save() {
-    let countStr = count + "  - "
-    console.log(count);
-    document.getElementById("save-el").textContent += countStr;
-    count = 0;
-    document.getElementById("count-el").innerText = count;
-
-
+function newCard() {
+    if (isAlive === true && hasBlackJack === false) {
+        let card = getRandomCard()
+        sum += card
+        cards.push(card)
+        renderGame()
+    }
 }
-
-
-let num1 = 8
-let num2 = 2
-
-
-// let totalValue = document.getElementById("sum-el").innerText;
-function addValue() {
-    let finalValue = num1 + num2
-    console.log(finalValue)
-    document.getElementById("sum-el").innerText = "Sum: " + finalValue;
-}
-// subtractValue
-function subtractValue() {
-    let finalValue = num1 - num2
-    console.log(finalValue)
-    document.getElementById("sum-el").innerText = "Sum: " + finalValue;
-}
-// divideValue
-function divideValue() {
-    let finalValue = num1 / num2
-    console.log(finalValue)
-    document.getElementById("sum-el").innerText = "Sum: " + finalValue;
-}
-// multiValue
-function multiValue() {
-    let finalValue = num1 * num2
-    console.log(finalValue)
-    document.getElementById("sum-el").innerText = "Sum: " + finalValue;
-}
-
-let firstCard = 2;
-let secondCard = 8;
-let sum = firstCard + secondCard
-console.log(sum);
-
-let age = 105;
-if (age < 100){
-console.log('Not elegible')
-} else if(age === 100) {
-    console.log("Here is your birthday card from the King!")
-} else {
-    console.log("Not elegible, you have already gotten one")
-}
-
